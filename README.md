@@ -18,6 +18,9 @@ messages to stderr.
 
 - `SET RIBBON ON`/`OFF` ends with CRLF. The vendor filter leaves it unterminated, so it runs
   into the following `OFFSET` command.
+- Each `HalftoneType` choice applies the algorithm it names. The vendor filter shifts them by
+  one: `FloydSteinberg` gives ordered 4x4 dithering, `Ordered` gives Burkes, and so on up to
+  `StevensonArce`, which gives a Bayer threshold matrix; real Floyd-Steinberg is unreachable.
 
 ## Build and install
 
@@ -97,9 +100,6 @@ vendor IDs 0x2D84 (this printer) and 0x2D37 (sibling models). Without it jobs ca
 | MirrorImage / NegativeImage | True, **False** |
 | PrintSpeed | Normal, 2 to 6 in/s, **6** |
 | Darkness | 0 to 15, **8** |
-
-Note: HalftoneType names are shifted by one relative to the algorithm applied (for example
-`FloydSteinberg` gives ordered 4x4 dithering); this matches the vendor driver, see `docs/SPEC.md` 5.3.
 
 Example: `lp -d WHTP203e -o PaperType=LabelGaps -o Darkness=10 label.pdf`
 

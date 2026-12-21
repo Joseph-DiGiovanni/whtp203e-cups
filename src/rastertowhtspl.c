@@ -33,15 +33,15 @@ typedef struct {
     int brightness;
 } job_options_t;
 
-/* Index order of the HalftoneType table; index N selects algorithm AN (SPEC 5.3). */
+/* HalftoneType choices, in the order of the HT_* algorithms below. */
 static const char *const halftone_names[] = {
     "None", "FloydSteinberg", "Ordered", "Burkes",
     "Stucki", "JarvisJudiceNinke", "Sierra", "StevensonArce",
 };
 
 enum {
-    HT_THRESHOLD, HT_ORDERED4, HT_BURKES, HT_STUCKI,
-    HT_JJN, HT_SIERRA, HT_STEVENSON_ARCE, HT_BAYER,
+    HT_THRESHOLD, HT_FLOYD_STEINBERG, HT_ORDERED4, HT_BURKES,
+    HT_STUCKI, HT_JJN, HT_SIERRA, HT_STEVENSON_ARCE,
     HT_COUNT
 };
 
@@ -53,6 +53,10 @@ typedef struct {
     int divisor;
 } kernel_t;
 
+static const kernel_tap_t floyd_steinberg_taps[] = {
+    {1, 0, 7},
+    {-1, 1, 3}, {0, 1, 5}, {1, 1, 1},
+};
 static const kernel_tap_t burkes_taps[] = {
     {1, 0, 8}, {2, 0, 4},
     {-2, 1, 2}, {-1, 1, 4}, {0, 1, 8}, {1, 1, 4}, {2, 1, 2},
@@ -82,6 +86,7 @@ static const kernel_tap_t stevenson_arce_taps[] = {
 #define KERNEL(t, s) { t, (int)(sizeof(t) / sizeof(t[0])), s }
 
 static const kernel_t diffusion_kernels[HT_COUNT] = {
+    [HT_FLOYD_STEINBERG] = KERNEL(floyd_steinberg_taps, 16),
     [HT_BURKES] = KERNEL(burkes_taps, 32),
     [HT_STUCKI] = KERNEL(stucki_taps, 42),
     [HT_JJN] = KERNEL(jjn_taps, 48),
@@ -91,10 +96,6 @@ static const kernel_t diffusion_kernels[HT_COUNT] = {
 
 static const unsigned char ordered4[4][4] = {
     {0, 8, 2, 10}, {12, 4, 14, 6}, {3, 11, 1, 9}, {15, 7, 13, 5},
-};
-
-static const unsigned char bayer4[4][4] = {
-    {0, 192, 48, 240}, {128, 64, 176, 112}, {32, 224, 16, 208}, {160, 96, 144, 80},
 };
 
 static const char *marked_choice(ppd_file_t *ppd, const char *keyword)
@@ -214,13 +215,6 @@ static void render(unsigned char *work, const unsigned char *pix, unsigned W, un
                 int d = row[x] * 16 / 255;
                 row[x] = (unsigned char)(d / 16 + (ordered4[y & 3][x & 3] < d % 16));
             }
-        }
-        break;
-    case HT_BAYER:
-        for (unsigned y = 0; y < H; y++) {
-            unsigned char *row = work + (size_t)y * W;
-            for (unsigned x = 0; x < W; x++)
-                row[x] = row[x] > bayer4[y & 3][x & 3];
         }
         break;
     default:
