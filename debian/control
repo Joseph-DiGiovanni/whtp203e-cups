@@ -1,0 +1,21 @@
+Source: whtp203e-cups
+Section: text
+Priority: optional
+Maintainer: Joseph DiGiovanni <good.yard7176@jdigi.net>
+Build-Depends: debhelper-compat (= 13),
+               libcups2-dev,
+               pkgconf,
+               python3 <!nocheck>
+Standards-Version: 4.7.0
+Homepage: https://github.com/Joseph-DiGiovanni/whtp203e-cups
+Vcs-Git: https://github.com/Joseph-DiGiovanni/whtp203e-cups.git
+Vcs-Browser: https://github.com/Joseph-DiGiovanni/whtp203e-cups
+Rules-Requires-Root: no
+
+Package: printer-driver-whtp203e
+Architecture: any
+Depends: ${misc:Depends}, ${shlibs:Depends}
+Recommends: cups
+Description: CUPS driver for the Westinghouse WHTP203e thermal label printer
+ Clean-room CUPS raster to TSPL2 filter (rastertowhtspl), PPD and USB quirks
+ for the Westinghouse WHTP203e 203 dpi direct thermal label printer.

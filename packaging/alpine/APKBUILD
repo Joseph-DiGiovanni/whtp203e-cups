@@ -1,0 +1,33 @@
+# Maintainer: Joseph DiGiovanni <good.yard7176@jdigi.net>
+pkgname=whtp203e-cups
+pkgver=1.0.0
+pkgrel=0
+pkgdesc="CUPS driver for the Westinghouse WHTP203e thermal label printer"
+url="https://github.com/Joseph-DiGiovanni/whtp203e-cups"
+arch="all"
+license="MIT"
+makedepends="cups-dev"
+checkdepends="python3"
+subpackages="$pkgname-doc"
+source=""
+# Builds the checkout this APKBUILD sits in.
+builddir="$startdir/../.."
+
+prepare() {
+	default_prepare
+	make clean
+}
+
+build() {
+	make
+}
+
+check() {
+	make check
+}
+
+package() {
+	make DESTDIR="$pkgdir" install
+	install -Dm644 LICENSE -t "$pkgdir"/usr/share/licenses/$pkgname
+	install -Dm644 README.md docs/SPEC.md -t "$pkgdir"/usr/share/doc/$pkgname
+}

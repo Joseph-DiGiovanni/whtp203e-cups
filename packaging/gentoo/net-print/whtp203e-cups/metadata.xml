@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>good.yard7176@jdigi.net</email>
+		<name>Joseph DiGiovanni</name>
+	</maintainer>
+	<upstream>
+		<remote-id type="github">Joseph-DiGiovanni/whtp203e-cups</remote-id>
+	</upstream>
+</pkgmetadata>

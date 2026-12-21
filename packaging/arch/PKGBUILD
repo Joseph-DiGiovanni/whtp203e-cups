@@ -1,0 +1,30 @@
+# Maintainer: Joseph DiGiovanni <good.yard7176@jdigi.net>
+pkgname=whtp203e-cups
+pkgver=1.0.0
+pkgrel=1
+pkgdesc='CUPS driver for the Westinghouse WHTP203e thermal label printer'
+arch=('x86_64' 'i686' 'aarch64' 'armv7h')
+url='https://github.com/Joseph-DiGiovanni/whtp203e-cups'
+license=('MIT')
+depends=('glibc' 'libcups')
+makedepends=('git')
+checkdepends=('python')
+source=("git+$url.git#tag=v$pkgver")
+sha256sums=('SKIP')
+
+build() {
+  cd "$pkgname"
+  make
+}
+
+check() {
+  cd "$pkgname"
+  make check
+}
+
+package() {
+  cd "$pkgname"
+  make DESTDIR="$pkgdir" install
+  install -Dm644 LICENSE -t "$pkgdir/usr/share/licenses/$pkgname"
+  install -Dm644 README.md docs/SPEC.md -t "$pkgdir/usr/share/doc/$pkgname"
+}

@@ -1,0 +1,597 @@
+[
+ {
+  "name": "label_4x6_default",
+  "options": "",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": "full-size 4x6 label at 203 dpi, all defaults"
+ },
+ {
+  "name": "label_2x4_default",
+  "options": "PageSize=w2h4",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "label_4x4_copies5",
+  "options": "PageSize=w4h4",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": "raster NumCopies=5"
+ },
+ {
+  "name": "multipage_3",
+  "options": "",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": "three pages with different sizes"
+ },
+ {
+  "name": "zero_pages",
+  "options": "",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": "raster stream with sync word only"
+ },
+ {
+  "name": "width_not_multiple_of_8",
+  "options": "",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "width_1px",
+  "options": "",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "halftone_None",
+  "options": "HalftoneType=None",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "halftone_FloydSteinberg",
+  "options": "HalftoneType=FloydSteinberg",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "halftone_Ordered",
+  "options": "HalftoneType=Ordered",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "halftone_Burkes",
+  "options": "HalftoneType=Burkes",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "halftone_Stucki",
+  "options": "HalftoneType=Stucki",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "halftone_JarvisJudiceNinke",
+  "options": "HalftoneType=JarvisJudiceNinke",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "halftone_Sierra",
+  "options": "HalftoneType=Sierra",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "halftone_StevensonArce",
+  "options": "HalftoneType=StevensonArce",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "halftone_None_mirror_negative",
+  "options": "HalftoneType=None MirrorImage=True NegativeImage=True",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "halftone_FloydSteinberg_mirror_negative",
+  "options": "HalftoneType=FloydSteinberg MirrorImage=True NegativeImage=True",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "halftone_Ordered_mirror_negative",
+  "options": "HalftoneType=Ordered MirrorImage=True NegativeImage=True",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "halftone_Burkes_mirror_negative",
+  "options": "HalftoneType=Burkes MirrorImage=True NegativeImage=True",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "halftone_Stucki_mirror_negative",
+  "options": "HalftoneType=Stucki MirrorImage=True NegativeImage=True",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "halftone_JarvisJudiceNinke_mirror_negative",
+  "options": "HalftoneType=JarvisJudiceNinke MirrorImage=True NegativeImage=True",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "halftone_Sierra_mirror_negative",
+  "options": "HalftoneType=Sierra MirrorImage=True NegativeImage=True",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "halftone_StevensonArce_mirror_negative",
+  "options": "HalftoneType=StevensonArce MirrorImage=True NegativeImage=True",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "brightness_50",
+  "options": "Brightness=50",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "brightness_40",
+  "options": "Brightness=40",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "brightness_30",
+  "options": "Brightness=30",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "brightness_20",
+  "options": "Brightness=20",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "brightness_10",
+  "options": "Brightness=10",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "brightness_m10",
+  "options": "Brightness=-10",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "brightness_m20",
+  "options": "Brightness=-20",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "brightness_m30",
+  "options": "Brightness=-30",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "brightness_m40",
+  "options": "Brightness=-40",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "brightness_m50",
+  "options": "Brightness=-50",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "brightness_30_halftone_Ordered",
+  "options": "Brightness=30 HalftoneType=Ordered",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "mirror",
+  "options": "MirrorImage=True",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "negative",
+  "options": "NegativeImage=True",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "mirror_yes_keyword",
+  "options": "MirrorImage=yes",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "mediamethod_Normal",
+  "options": "MediaMethod=Normal",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "mediamethod_Direct",
+  "options": "MediaMethod=Direct",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "mediamethod_Transfer",
+  "options": "MediaMethod=Transfer",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "papertype_Normal_gap0",
+  "options": "PaperType=Normal GapsHeight=0",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "papertype_Normal_gap1",
+  "options": "PaperType=Normal GapsHeight=1",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "papertype_Normal_gap3",
+  "options": "PaperType=Normal GapsHeight=3",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "papertype_Normal_gap10",
+  "options": "PaperType=Normal GapsHeight=10",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "papertype_LabelGaps_gap0",
+  "options": "PaperType=LabelGaps GapsHeight=0",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "papertype_LabelGaps_gap1",
+  "options": "PaperType=LabelGaps GapsHeight=1",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "papertype_LabelGaps_gap3",
+  "options": "PaperType=LabelGaps GapsHeight=3",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "papertype_LabelGaps_gap10",
+  "options": "PaperType=LabelGaps GapsHeight=10",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "papertype_LabelMark_gap0",
+  "options": "PaperType=LabelMark GapsHeight=0",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "papertype_LabelMark_gap1",
+  "options": "PaperType=LabelMark GapsHeight=1",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "papertype_LabelMark_gap3",
+  "options": "PaperType=LabelMark GapsHeight=3",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "papertype_LabelMark_gap10",
+  "options": "PaperType=LabelMark GapsHeight=10",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "papertype_Continue_gap0",
+  "options": "PaperType=Continue GapsHeight=0",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "papertype_Continue_gap1",
+  "options": "PaperType=Continue GapsHeight=1",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "papertype_Continue_gap3",
+  "options": "PaperType=Continue GapsHeight=3",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "papertype_Continue_gap10",
+  "options": "PaperType=Continue GapsHeight=10",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "postaction_Normal",
+  "options": "PostAction=Normal",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "postaction_None",
+  "options": "PostAction=None",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "postaction_TearOff",
+  "options": "PostAction=TearOff",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "postaction_PeelOff",
+  "options": "PostAction=PeelOff",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "postaction_Cut",
+  "options": "PostAction=Cut",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "postaction_PartialCut",
+  "options": "PostAction=PartialCut",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "occurrence_Every",
+  "options": "Occurrence=Every",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "occurrence_Copies",
+  "options": "Occurrence=Copies",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "occurrence_Job",
+  "options": "Occurrence=Job",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "occurrence_Specified",
+  "options": "Occurrence=Specified",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "origin_Default",
+  "options": "Origin=Default",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "origin_Rotation180",
+  "options": "Origin=Rotation180",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "speed_Normal",
+  "options": "PrintSpeed=Normal",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "speed_2",
+  "options": "PrintSpeed=2",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "speed_3",
+  "options": "PrintSpeed=3",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "speed_4",
+  "options": "PrintSpeed=4",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "speed_5",
+  "options": "PrintSpeed=5",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "speed_6",
+  "options": "PrintSpeed=6",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "darkness_0",
+  "options": "Darkness=0",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "darkness_1",
+  "options": "Darkness=1",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "darkness_7",
+  "options": "Darkness=7",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "darkness_8",
+  "options": "Darkness=8",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "darkness_15",
+  "options": "Darkness=15",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "speed_normal_darkness_3",
+  "options": "PrintSpeed=Normal Darkness=3",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "combo_all",
+  "options": "MediaMethod=Transfer PaperType=LabelMark GapsHeight=4 PostAction=Cut Origin=Rotation180 PrintSpeed=3 Darkness=12 HalftoneType=Stucki Brightness=-20 MirrorImage=True NegativeImage=False",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": ""
+ },
+ {
+  "name": "error_bpp1",
+  "options": "",
+  "use_ppd": true,
+  "expected_exit": 1,
+  "note": "1-bit raster is rejected"
+ },
+ {
+  "name": "error_bpp1_after_good_page",
+  "options": "",
+  "use_ppd": true,
+  "expected_exit": 1,
+  "note": ""
+ },
+ {
+  "name": "error_no_ppd",
+  "options": "",
+  "use_ppd": false,
+  "expected_exit": 1,
+  "note": "PPD environment variable unset"
+ },
+ {
+  "name": "zero_height_page_ends_job",
+  "options": "",
+  "use_ppd": true,
+  "expected_exit": 0,
+  "note": "a page header with cupsHeight=0 ends the job successfully"
+ }
+]

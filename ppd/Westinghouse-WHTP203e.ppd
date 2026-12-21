@@ -1,0 +1,208 @@
+*PPD-Adobe: "4.3"
+*% Westinghouse WHTP203e, TSPL2 thermal label printer.
+*% Written from scratch for the open-source rastertowhtspl filter. MIT license.
+*FormatVersion: "4.3"
+*FileVersion: "1.0"
+*LanguageVersion: English
+*LanguageEncoding: ISOLatin1
+*PCFileName: "WHTP203E.PPD"
+*Product: "(WHTP203e)"
+*Manufacturer: "Westinghouse"
+*ModelName: "WHTP203e"
+*ShortNickName: "WHTP203e"
+*NickName: "WHTP203e"
+*PSVersion: "(3010.000) 0"
+*LanguageLevel: "3"
+*1284DeviceID: "MFG:Westinghouse;CMD:TSPL2;MDL:WHTP203e;CLS:PRINTER;"
+*ColorDevice: False
+*DefaultColorSpace: Gray
+*FileSystem: False
+*Throughput: "1"
+*TTRasterizer: Type42
+*cupsVersion: 2.4
+*cupsManualCopies: False
+*cupsFilter: "application/vnd.cups-raster 0 rastertowhtspl"
+*HWMargins: 0 0 0 0
+*MaxMediaWidth: "306.14"
+*MaxMediaHeight: "6480.0"
+*VariablePaperSize: True
+*LeadingEdge Short: ""
+*DefaultLeadingEdge: Short
+
+*OpenUI *PageSize/Media Size: PickOne
+*OrderDependency: 10 AnySetup *PageSize
+*DefaultPageSize: w4h6
+*PageSize w2h4/2 x 4 in: "<</PageSize[144 288]/ImagingBBox null>>setpagedevice"
+*PageSize w4h4/4 x 4 in: "<</PageSize[288 288]/ImagingBBox null>>setpagedevice"
+*PageSize w4h6/4 x 6 in: "<</PageSize[288 432]/ImagingBBox null>>setpagedevice"
+*CloseUI: *PageSize
+
+*OpenUI *PageRegion/Page Region: PickOne
+*OrderDependency: 10 AnySetup *PageRegion
+*DefaultPageRegion: w4h6
+*PageRegion w2h4/2 x 4 in: "<</PageSize[144 288]/ImagingBBox null>>setpagedevice"
+*PageRegion w4h4/4 x 4 in: "<</PageSize[288 288]/ImagingBBox null>>setpagedevice"
+*PageRegion w4h6/4 x 6 in: "<</PageSize[288 432]/ImagingBBox null>>setpagedevice"
+*CloseUI: *PageRegion
+
+*DefaultImageableArea: w4h6
+*ImageableArea w2h4/2 x 4 in: "0 0 144 288"
+*ImageableArea w4h4/4 x 4 in: "0 0 288 288"
+*ImageableArea w4h6/4 x 6 in: "0 0 288 432"
+*DefaultPaperDimension: w4h6
+*PaperDimension w2h4/2 x 4 in: "144 288"
+*PaperDimension w4h4/4 x 4 in: "288 288"
+*PaperDimension w4h6/4 x 6 in: "288 432"
+
+*RequiresPageRegion All: True
+*CustomPageSize True: "pop pop pop <</PageSize[5 -2 roll]/ImagingBBox null>>setpagedevice"
+*ParamCustomPageSize Width: 1 points 1 306.14
+*ParamCustomPageSize Height: 2 points 1 6480
+*ParamCustomPageSize WidthOffset: 3 points 0 0
+*ParamCustomPageSize HeightOffset: 4 points 0 0
+*ParamCustomPageSize Orientation: 5 int 0 0
+
+*OpenUI *Resolution/Resolution: PickOne
+*OrderDependency: 20 AnySetup *Resolution
+*DefaultResolution: 203dpi
+*Resolution 203dpi/203 dpi: "<</HWResolution[203 203]/cupsBitsPerColor 8/cupsColorSpace 3/cupsRowCount 8/cupsRowFeed 0/cupsRowStep 0>>setpagedevice"
+*CloseUI: *Resolution
+
+*OpenUI *MediaMethod/Media Method: PickOne
+*OrderDependency: 30 AnySetup *MediaMethod
+*DefaultMediaMethod: Normal
+*MediaMethod Normal/Use Printer Setting: ""
+*MediaMethod Direct/Direct Thermal: ""
+*MediaMethod Transfer/Thermal Transfer: ""
+*CloseUI: *MediaMethod
+
+*OpenUI *PaperType/Media Type: PickOne
+*OrderDependency: 30 AnySetup *PaperType
+*DefaultPaperType: Normal
+*PaperType Normal/Use Printer Setting: ""
+*PaperType LabelGaps/Labels With Gaps: ""
+*PaperType LabelMark/Labels With Black Mark: ""
+*PaperType Continue/Continuous: ""
+*CloseUI: *PaperType
+
+*OpenUI *GapsHeight/Gap/Mark Height: PickOne
+*OrderDependency: 30 AnySetup *GapsHeight
+*DefaultGapsHeight: 3
+*GapsHeight 0/0 mm (0.000 in): ""
+*GapsHeight 1/1 mm (0.039 in): ""
+*GapsHeight 2/2 mm (0.079 in): ""
+*GapsHeight 3/3 mm (0.118 in): ""
+*GapsHeight 4/4 mm (0.157 in): ""
+*GapsHeight 5/5 mm (0.197 in): ""
+*GapsHeight 6/6 mm (0.236 in): ""
+*GapsHeight 7/7 mm (0.276 in): ""
+*GapsHeight 8/8 mm (0.315 in): ""
+*GapsHeight 9/9 mm (0.354 in): ""
+*GapsHeight 10/10 mm (0.394 in): ""
+*CloseUI: *GapsHeight
+
+*OpenUI *PostAction/Post-Print Action: PickOne
+*OrderDependency: 30 AnySetup *PostAction
+*DefaultPostAction: TearOff
+*PostAction Normal/Use Printer Setting: ""
+*PostAction None/None: ""
+*PostAction TearOff/Tear Off: ""
+*PostAction PeelOff/Peel Off: ""
+*PostAction Cut/Cut: ""
+*PostAction PartialCut/Partial Cut: ""
+*CloseUI: *PostAction
+
+*OpenUI *Occurrence/Occurrence: PickOne
+*OrderDependency: 30 AnySetup *Occurrence
+*DefaultOccurrence: Every
+*Occurrence Every/Every Label: ""
+*Occurrence Copies/After Copies: ""
+*Occurrence Job/End of Job: ""
+*Occurrence Specified/Specified Interval: ""
+*CloseUI: *Occurrence
+
+*OpenUI *Brightness/Brightness: PickOne
+*OrderDependency: 30 AnySetup *Brightness
+*DefaultBrightness: 0
+*Brightness 50/50: ""
+*Brightness 40/40: ""
+*Brightness 30/30: ""
+*Brightness 20/20: ""
+*Brightness 10/10: ""
+*Brightness 0/0: ""
+*Brightness -10/-10: ""
+*Brightness -20/-20: ""
+*Brightness -30/-30: ""
+*Brightness -40/-40: ""
+*Brightness -50/-50: ""
+*CloseUI: *Brightness
+
+*OpenUI *HalftoneType/Halftoning: PickOne
+*OrderDependency: 30 AnySetup *HalftoneType
+*DefaultHalftoneType: None
+*HalftoneType None/None (Threshold): ""
+*HalftoneType FloydSteinberg/Floyd-Steinberg: ""
+*HalftoneType Ordered/Ordered: ""
+*HalftoneType Burkes/Burkes: ""
+*HalftoneType Stucki/Stucki: ""
+*HalftoneType JarvisJudiceNinke/Jarvis-Judice-Ninke: ""
+*HalftoneType Sierra/Sierra: ""
+*HalftoneType StevensonArce/Stevenson-Arce: ""
+*CloseUI: *HalftoneType
+
+*OpenUI *Origin/Orientation: PickOne
+*OrderDependency: 30 AnySetup *Origin
+*DefaultOrigin: Default
+*Origin Default/Default (Up): ""
+*Origin Rotation180/Rotate 180 Degrees: ""
+*CloseUI: *Origin
+
+*OpenUI *MirrorImage/Mirror Image: Boolean
+*OrderDependency: 30 AnySetup *MirrorImage
+*DefaultMirrorImage: False
+*MirrorImage True/Yes: ""
+*MirrorImage False/No: ""
+*CloseUI: *MirrorImage
+
+*OpenUI *NegativeImage/Negative Image: Boolean
+*OrderDependency: 30 AnySetup *NegativeImage
+*DefaultNegativeImage: False
+*NegativeImage True/Yes: ""
+*NegativeImage False/No: ""
+*CloseUI: *NegativeImage
+
+*OpenUI *PrintSpeed/Print Speed: PickOne
+*OrderDependency: 30 AnySetup *PrintSpeed
+*DefaultPrintSpeed: 6
+*PrintSpeed Normal/Use Printer Setting: ""
+*PrintSpeed 2/2 in/s: ""
+*PrintSpeed 3/3 in/s: ""
+*PrintSpeed 4/4 in/s: ""
+*PrintSpeed 5/5 in/s: ""
+*PrintSpeed 6/6 in/s: ""
+*CloseUI: *PrintSpeed
+
+*OpenUI *Darkness/Darkness: PickOne
+*OrderDependency: 30 AnySetup *Darkness
+*DefaultDarkness: 8
+*Darkness 0/0: ""
+*Darkness 1/1: ""
+*Darkness 2/2: ""
+*Darkness 3/3: ""
+*Darkness 4/4: ""
+*Darkness 5/5: ""
+*Darkness 6/6: ""
+*Darkness 7/7: ""
+*Darkness 8/8: ""
+*Darkness 9/9: ""
+*Darkness 10/10: ""
+*Darkness 11/11: ""
+*Darkness 12/12: ""
+*Darkness 13/13: ""
+*Darkness 14/14: ""
+*Darkness 15/15: ""
+*CloseUI: *Darkness
+
+*DefaultFont: Courier
+*Font Courier: Standard "(1.05)" Standard ROM
+*% End of Westinghouse-WHTP203e.ppd

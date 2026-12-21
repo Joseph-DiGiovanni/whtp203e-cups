@@ -1,0 +1,102 @@
+# whtp203e-cups
+
+Open-source CUPS driver for the **Westinghouse WHTP203e** 203 dpi direct thermal label printer
+(TSPL2 over USB). It consists of a raster filter (`rastertowhtspl`), a PPD and a USB quirks file.
+Its output is byte-identical to the vendor's proprietary filter, so existing queues and saved
+options keep working.
+
+## Provenance
+
+Clean-room implementation. The code was written only from a behavioral specification
+(`docs/SPEC.md`) and recorded black-box input/output vectors (`tests/vectors/`). No vendor code,
+binaries or PPDs were read, disassembled or copied. Unlike the vendor filter, this one writes
+**no debug images, log files or any other files**: only the print job to stdout and CUPS
+messages to stderr.
+
+## Build and install
+
+Dependencies: `gcc`, `make`, CUPS development headers (`cups-devel` on Fedora,
+`libcups2-dev` on Debian/Ubuntu), and `python3` for `make check`.
+
+```sh
+make
+make check          # runs all acceptance vectors
+sudo make install   # PREFIX=..., DESTDIR=... are honored
+```
+
+Installed files: `$(cups_serverbin)/filter/rastertowhtspl`,
+`$(cups_datadir)/model/westinghouse/Westinghouse-WHTP203e.ppd`, `$(cups_datadir)/usb/whtp203e`.
+
+Add a printer (find the URI with `lpinfo -v`):
+
+```sh
+sudo lpadmin -p WHTP203e -E -v usb://Westinghouse/WHTP203e -m westinghouse/Westinghouse-WHTP203e.ppd
+```
+
+## Packages
+
+Debian, Alpine and Nix build the checkout they sit in. Arch and Gentoo fetch the `v1.0.0` git
+tag, and the RPM downloads the `v1.0.0` release tarball.
+
+| Distribution | Files | Build |
+|---|---|---|
+| Debian, Ubuntu | `debian/` | `dpkg-buildpackage -us -uc -b` (package `printer-driver-whtp203e`) |
+| Fedora, openSUSE | `packaging/rpm/whtp203e-cups.spec` | `mkdir -p "$(rpm --eval %_sourcedir)"`, then `rpmbuild -bb --undefine=_disable_source_fetch packaging/rpm/whtp203e-cups.spec` |
+| Arch Linux | `packaging/arch/PKGBUILD` | `makepkg -si` in `packaging/arch/` |
+| Alpine | `packaging/alpine/APKBUILD` | `abuild -r` in `packaging/alpine/` |
+| Gentoo | `packaging/gentoo/` (overlay layout) | copy `net-print/whtp203e-cups` into an overlay, `emerge net-print/whtp203e-cups` |
+| Nix, NixOS | `flake.nix`, `packaging/nix/package.nix` | `nix build github:Joseph-DiGiovanni/whtp203e-cups` |
+
+The flake provides `packages.<system>.default`, `overlays.default` (adds `pkgs.whtp203e-cups`) and
+`nixosModules.default`, which adds the driver to CUPS. On NixOS:
+
+```nix
+{
+  inputs.whtp203e-cups.url = "github:Joseph-DiGiovanni/whtp203e-cups";
+
+  outputs = { nixpkgs, whtp203e-cups, ... }: {
+    nixosConfigurations.myhost = nixpkgs.lib.nixosSystem {
+      modules = [
+        whtp203e-cups.nixosModules.default
+        { services.printing.enable = true; }
+        ./configuration.nix
+      ];
+    };
+  };
+}
+```
+
+Without flakes: `nix-build -E 'with import <nixpkgs> {}; callPackage ./packaging/nix/package.nix {}'`
+in the checkout.
+
+## USB quirks
+
+`usb-quirks/whtp203e` tells the CUPS USB backend to use `no-reattach soft-reset unidir` for
+vendor IDs 0x2D84 (this printer) and 0x2D37 (sibling models). Without it jobs can stall.
+
+## Options
+
+| Option | Choices (default in bold) |
+|---|---|
+| PageSize | w2h4, w4h4, **w4h6**, Custom.WxH (up to 306.14 x 6480 pt) |
+| Resolution | **203dpi** |
+| MediaMethod | **Normal**, Direct, Transfer |
+| PaperType | **Normal**, LabelGaps, LabelMark, Continue |
+| GapsHeight | 0 to 10 mm, **3** |
+| PostAction | Normal, None, **TearOff**, PeelOff, Cut, PartialCut |
+| Occurrence | **Every**, Copies, Job, Specified (no effect) |
+| Brightness | -50 to 50 in steps of 10, **0** |
+| HalftoneType | **None**, FloydSteinberg, Ordered, Burkes, Stucki, JarvisJudiceNinke, Sierra, StevensonArce |
+| Origin | **Default**, Rotation180 |
+| MirrorImage / NegativeImage | True, **False** |
+| PrintSpeed | Normal, 2 to 6 in/s, **6** |
+| Darkness | 0 to 15, **8** |
+
+Note: HalftoneType names are shifted by one relative to the algorithm applied (for example
+`FloydSteinberg` gives ordered 4x4 dithering); this matches the vendor driver, see `docs/SPEC.md` 5.3.
+
+Example: `lp -d WHTP203e -o PaperType=LabelGaps -o Darkness=10 label.pdf`
+
+## License
+
+MIT, see `LICENSE`.

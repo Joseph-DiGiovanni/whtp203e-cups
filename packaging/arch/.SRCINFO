@@ -1,0 +1,18 @@
+pkgbase = whtp203e-cups
+	pkgdesc = CUPS driver for the Westinghouse WHTP203e thermal label printer
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/Joseph-DiGiovanni/whtp203e-cups
+	arch = x86_64
+	arch = i686
+	arch = aarch64
+	arch = armv7h
+	license = MIT
+	checkdepends = python
+	makedepends = git
+	depends = glibc
+	depends = libcups
+	source = git+https://github.com/Joseph-DiGiovanni/whtp203e-cups.git#tag=v1.0.0
+	sha256sums = SKIP
+
+pkgname = whtp203e-cups
