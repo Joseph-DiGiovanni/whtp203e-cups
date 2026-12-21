@@ -2,8 +2,9 @@
 
 Open-source CUPS driver for the **Westinghouse WHTP203e** 203 dpi direct thermal label printer
 (TSPL2 over USB). It consists of a raster filter (`rastertowhtspl`), a PPD and a USB quirks file.
-Its output is byte-identical to the vendor's proprietary filter, so existing queues and saved
-options keep working.
+It accepts the same options as the vendor's proprietary filter, so existing queues and saved
+options keep working. Its output matches the vendor filter byte for byte, except where it fixes
+the vendor bugs listed under [Differences from the vendor filter](#differences-from-the-vendor-filter).
 
 ## Provenance
 
@@ -12,6 +13,11 @@ Clean-room implementation. The code was written only from a behavioral specifica
 binaries or PPDs were read, disassembled or copied. Unlike the vendor filter, this one writes
 **no debug images, log files or any other files**: only the print job to stdout and CUPS
 messages to stderr.
+
+## Differences from the vendor filter
+
+- `SET RIBBON ON`/`OFF` ends with CRLF. The vendor filter leaves it unterminated, so it runs
+  into the following `OFFSET` command.
 
 ## Build and install
 

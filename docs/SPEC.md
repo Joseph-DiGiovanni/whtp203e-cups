@@ -6,6 +6,9 @@ source code. A conforming implementation must produce **byte-identical stdout** 
 vendor filter for the same input, PPD options and environment. The directory `vectors/` contains recorded
 input/output pairs that are the acceptance test (see section 9).
 
+This document describes the vendor filter. The driver deliberately fixes some vendor bugs; README.md lists
+them under "Differences from the vendor filter", and the vectors in `tests/vectors/` include those fixes.
+
 ## 1. Device facts
 
 | Item | Value |

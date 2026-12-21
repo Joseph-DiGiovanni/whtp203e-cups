@@ -160,11 +160,10 @@ static void write_page_setup(FILE *out, const cups_page_header2_t *h, const job_
     if (!strstr(o->print_speed, "Normal") && atof(o->print_speed) > 1e-15)
         fprintf(out, "SPEED %s\r\nDENSITY %d\r\n", o->print_speed, o->darkness);
 
-    /* Deliberately unterminated: the vendor filter omits CRLF here. */
     if (strstr(o->media_method, "Direct"))
-        fputs("SET RIBBON OFF", out);
+        fputs("SET RIBBON OFF\r\n", out);
     else if (strstr(o->media_method, "Transfer"))
-        fputs("SET RIBBON ON", out);
+        fputs("SET RIBBON ON\r\n", out);
 
     fputs("OFFSET 0.0 mm\r\n", out);
 
