@@ -1,3 +1,6 @@
 # Westinghouse WHTP203e / WHTP-series (TSPL2): vendor-wide rules
 0x2D37 no-reattach soft-reset unidir
 0x2D84 no-reattach soft-reset unidir
+# The WHTP203e answers status queries, so keep its link bidirectional.
+# A product-specific rule takes precedence over the vendor-wide one.
+0x2D84 0xDBE5 no-reattach soft-reset

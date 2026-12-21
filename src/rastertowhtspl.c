@@ -9,12 +9,14 @@
 #include <cups/cups.h>
 #include <cups/ppd.h>
 #include <cups/raster.h>
+#include <cups/sidechannel.h>
 
 #include <fcntl.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <strings.h>
+#include <time.h>
 #include <unistd.h>
 
 /* Job options resolved from the PPD (SPEC section 3). */
@@ -265,6 +267,149 @@ static void pack(unsigned char *out, const unsigned char *q, unsigned W, unsigne
     }
 }
 
+/*
+ * Printer status. The firmware ignores the TSPL status query (ESC !?) but
+ * answers the ZPL host status query ~HS with three <STX>...<ETX> strings:
+ *   1: comm,paper-out,pause,label-length,...
+ *   2: function,unused,head-up,ribbon-out,...
+ *   3: password,static-ram
+ */
+enum {
+    ST_MEDIA_EMPTY = 1 << 0,
+    ST_HEAD_OPEN = 1 << 1,
+    ST_RIBBON_EMPTY = 1 << 2,
+};
+
+static const struct {
+    unsigned flag;
+    const char *reason;
+    const char *message;
+} status_reasons[] = {
+    {ST_MEDIA_EMPTY, "media-empty-error", "out of labels"},
+    {ST_HEAD_OPEN, "cover-open-error", "print head open"},
+    {ST_RIBBON_EMPTY, "marker-supply-empty-error", "out of ribbon"},
+};
+
+#define STATUS_TIMEOUT 2.0 /* seconds to wait for a ~HS reply */
+
+/* True when the backend can carry printer replies back to the filter. */
+static int status_supported(void)
+{
+    char data[1];
+    int len = sizeof(data);
+
+    return cupsSideChannelDoRequest(CUPS_SC_CMD_GET_BIDI, data, &len, 1.0) == CUPS_SC_STATUS_OK &&
+           len == 1 && data[0] == CUPS_SC_BIDI_SUPPORTED;
+}
+
+static double now(void)
+{
+    struct timespec ts;
+
+    clock_gettime(CLOCK_MONOTONIC, &ts);
+    return ts.tv_sec + ts.tv_nsec / 1e9;
+}
+
+/* Returns the n-th (0-based) comma-separated field of an <STX>...<ETX> string, or -1. */
+static int hs_field(const char *s, int n)
+{
+    for (; n > 0 && *s != '\x03'; s++)
+        if (*s == ',')
+            n--;
+    return n == 0 && *s >= '0' && *s <= '9' ? atoi(s) : -1;
+}
+
+/* Number of fields in the complete <STX>...<ETX> frame at s, or 0 if it isn't complete. */
+static int hs_frame_fields(const char *s, const char *end)
+{
+    int fields = 1;
+    for (s++; s < end; s++) {
+        if (*s == '\x03')
+            return fields;
+        if (*s == '\x02')
+            return 0;
+        fields += *s == ',';
+    }
+    return 0;
+}
+
+/*
+ * Finds string 1 (12 fields) directly followed by string 2 (11 fields).
+ * Matching by shape skips the tail of an earlier reply that arrives late.
+ */
+static int hs_find(const char *buf, size_t n, const char **s1, const char **s2)
+{
+    const char *end = buf + n, *prev = NULL;
+    int prev_fields = 0;
+
+    for (const char *p = buf; (p = memchr(p, '\x02', (size_t)(end - p))) != NULL; p++) {
+        int fields = hs_frame_fields(p, end);
+        if (prev_fields == 12 && fields == 11) {
+            *s1 = prev;
+            *s2 = p;
+            return 1;
+        }
+        prev = p;
+        prev_fields = fields;
+    }
+    return 0;
+}
+
+/* Sends ~HS and parses the reply into ST_* flags. Returns 0 when no usable reply arrives. */
+static int query_status(unsigned *flags)
+{
+    char buf[512];
+    size_t n = 0;
+
+    while (cupsBackChannelRead(buf, sizeof(buf), 0.0) > 0)
+        ; /* drop stale replies */
+
+    fputs("~HS\r\n", stdout);
+    fflush(stdout);
+
+    const char *s1, *s2;
+    double deadline = now() + STATUS_TIMEOUT;
+    while (!hs_find(buf, n, &s1, &s2)) {
+        double left = deadline - now();
+        ssize_t r = left > 0 && n < sizeof(buf) ? cupsBackChannelRead(buf + n, sizeof(buf) - n, left) : -1;
+        if (r <= 0)
+            return 0;
+        n += (size_t)r;
+    }
+
+    int paper_out = hs_field(s1 + 1, 1), head_up = hs_field(s2 + 1, 2), ribbon_out = hs_field(s2 + 1, 3);
+    if (paper_out < 0 || head_up < 0 || ribbon_out < 0)
+        return 0;
+
+    *flags = (paper_out ? ST_MEDIA_EMPTY : 0) | (head_up ? ST_HEAD_OPEN : 0) | (ribbon_out ? ST_RIBBON_EMPTY : 0);
+    return 1;
+}
+
+/* Queries the printer and sets or clears the matching printer-state-reasons. */
+static void report_status(void)
+{
+    unsigned flags;
+
+    if (!query_status(&flags)) {
+        fputs("DEBUG: No status reply from the printer\n", stderr);
+        return;
+    }
+
+    char set[128] = "", clear[128] = "";
+    for (size_t i = 0; i < sizeof(status_reasons) / sizeof(status_reasons[0]); i++) {
+        char *list = (flags & status_reasons[i].flag) ? set : clear;
+        if (*list)
+            strcat(list, ",");
+        strcat(list, status_reasons[i].reason);
+        if (flags & status_reasons[i].flag)
+            fprintf(stderr, "WARNING: Printer reports: %s\n", status_reasons[i].message);
+    }
+    if (*set)
+        fprintf(stderr, "STATE: +%s\n", set);
+    if (*clear)
+        fprintf(stderr, "STATE: -%s\n", clear);
+}
+
 int main(int argc, char *argv[])
 {
     if (argc < 6) {
@@ -303,6 +448,10 @@ int main(int argc, char *argv[])
 
     static char outbuf[1 << 16];
     setvbuf(stdout, outbuf, _IOFBF, sizeof(outbuf));
+
+    int status_reporting = status_supported();
+    if (status_reporting)
+        report_status();
 
     static const char preamble[64] = {
 #define NL8 '\n', '\n', '\n', '\n', '\n', '\n', '\n', '\n'
@@ -373,6 +522,9 @@ int main(int argc, char *argv[])
         fwrite(bitmap, 1, bitmap_len, stdout);
         fprintf(stdout, "\r\nPRINT 1,%u\r\n", header.NumCopies);
     }
+
+    if (status_reporting)
+        report_status();
 
     free(pix);
     free(work);

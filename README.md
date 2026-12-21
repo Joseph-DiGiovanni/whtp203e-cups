@@ -26,6 +26,8 @@ messages to stderr.
 - PaperType `LabelGaps` or `LabelMark` with GapsHeight 0 sends no `GAP`/`BLINE` command and
   keeps the printer's current gap setting, with a warning in the job log. The vendor filter
   sends `GAP 0, 0`, which switches the printer to continuous media.
+- Printer status reporting (see below). The vendor filter reports nothing and its USB quirk
+  makes the link unidirectional.
 
 ## Build and install
 
@@ -86,7 +88,26 @@ in the checkout.
 ## USB quirks
 
 `usb-quirks/whtp203e` tells the CUPS USB backend to use `no-reattach soft-reset unidir` for
-vendor IDs 0x2D84 (this printer) and 0x2D37 (sibling models). Without it jobs can stall.
+vendor IDs 0x2D84 and 0x2D37, as the vendor installer does. The WHTP203e itself (0x2D84:0xDBE5)
+gets `no-reattach soft-reset` without `unidir`, so its replies reach the filter.
+
+## Printer status
+
+When the CUPS USB backend reports a bidirectional link, the filter asks the printer for its
+status (the ZPL host status query `~HS`, which this firmware answers; it ignores the TSPL
+`ESC !?` query) before and after each job. It sets or clears these printer-state-reasons,
+shown in the CUPS web interface and `lpstat -p`:
+
+| Printer condition | printer-state-reasons |
+|---|---|
+| Out of labels | `media-empty-error` |
+| Print head open | `cover-open-error` |
+| Out of ribbon | `marker-supply-empty-error` |
+
+The job still goes to the printer. With the print head open, the printer holds the job; after
+closing the head, press the feed button and it prints on the next label. The printer only
+notices it is out of labels after it tries to feed. Without a bidirectional link, or if the
+printer doesn't answer within 2 seconds, the filter carries on without status.
 
 ## Options
 

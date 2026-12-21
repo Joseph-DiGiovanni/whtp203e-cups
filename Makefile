@@ -29,6 +29,7 @@ $(FILTER): src/rastertowhtspl.c
 
 check: $(FILTER)
 	python3 tests/run_vectors.py --filter ./$(FILTER) --ppd $(PPD) --vectors tests/vectors
+	python3 tests/run_status.py --filter ./$(FILTER) --ppd $(PPD) --vectors tests/vectors
 
 install: $(FILTER)
 	install -Dm755 $(FILTER) $(DESTDIR)$(SERVERBIN)/filter/$(FILTER)
