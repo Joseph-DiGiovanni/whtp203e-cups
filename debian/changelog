@@ -1,3 +1,14 @@
+whtp203e-cups (1.1.0-1) unstable; urgency=medium
+
+  * New upstream release:
+    - Terminate SET RIBBON commands with CRLF.
+    - Apply the halftone algorithm each HalftoneType names.
+    - Send DENSITY even when PrintSpeed is Normal.
+    - Keep the printer's gap setting for 0 mm gaps and marks.
+    - Report printer status to CUPS.
+
+ -- Joseph DiGiovanni <good.yard7176@jdigi.net>  Mon, 21 Dec 2026 00:53:24 -0500
+
 whtp203e-cups (1.0.0-1) unstable; urgency=medium
 
   * Initial release.

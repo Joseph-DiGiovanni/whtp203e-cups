@@ -51,8 +51,8 @@ sudo lpadmin -p WHTP203e -E -v usb://Westinghouse/WHTP203e -m westinghouse/Westi
 
 ## Packages
 
-Debian, Alpine and Nix build the checkout they sit in. Arch and Gentoo fetch the `v1.0.0` git
-tag, and the RPM downloads the `v1.0.0` release tarball.
+Debian, Alpine and Nix build the checkout they sit in. Arch and Gentoo fetch the release's git
+tag (`v<version>`), and the RPM downloads the release tarball.
 
 | Distribution | Files | Build |
 |---|---|---|
