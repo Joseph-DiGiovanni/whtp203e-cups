@@ -146,10 +146,13 @@ static void write_page_setup(FILE *out, const cups_page_header2_t *h, const job_
 
     fprintf(out, "SIZE %.1f mm, %.1f mm\r\n", w, l);
 
+    /* A 0 mm gap or mark keeps the printer's setting (see main) instead of selecting continuous media. */
     if (strstr(o->paper_type, "Normal"))
         ;
-    else if (strstr(o->paper_type, "Continue") || g <= 1e-6)
+    else if (strstr(o->paper_type, "Continue"))
         fputs("GAP 0, 0\r\n", out);
+    else if (g <= 1e-6)
+        ;
     else if (strstr(o->paper_type, "LabelGaps"))
         fprintf(out, "GAP %.1f mm, %.1f mm\r\n", g, 0.0);
     else if (strstr(o->paper_type, "LabelMark"))
@@ -286,6 +289,9 @@ int main(int argc, char *argv[])
 
     job_options_t opt;
     resolve_options(ppd, &opt);
+    if ((strstr(opt.paper_type, "LabelGaps") || strstr(opt.paper_type, "LabelMark")) && opt.gaps_height <= 0)
+        fprintf(stderr, "WARNING: PaperType %s with GapsHeight %d; keeping the printer's gap setting\n",
+                opt.paper_type, opt.gaps_height);
 
     ppd_size_t *size = ppd ? ppdPageSize(ppd, opt.page_size) : NULL;
     double width_mm = size ? size->width * 0.3528 : 0.0;

@@ -23,6 +23,9 @@ messages to stderr.
   `StevensonArce`, which gives a Bayer threshold matrix; real Floyd-Steinberg is unreachable.
 - `DENSITY` (the Darkness option) is always sent. The vendor filter drops it together with
   `SPEED` when PrintSpeed is `Normal`, so Darkness was ignored with that setting.
+- PaperType `LabelGaps` or `LabelMark` with GapsHeight 0 sends no `GAP`/`BLINE` command and
+  keeps the printer's current gap setting, with a warning in the job log. The vendor filter
+  sends `GAP 0, 0`, which switches the printer to continuous media.
 
 ## Build and install
 
