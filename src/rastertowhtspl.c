@@ -159,7 +159,8 @@ static void write_page_setup(FILE *out, const cups_page_header2_t *h, const job_
     fputs(strstr(o->origin, "Rotation180") ? "DIRECTION 1,0\r\n" : "DIRECTION 0,0\r\n", out);
 
     if (!strstr(o->print_speed, "Normal") && atof(o->print_speed) > 1e-15)
-        fprintf(out, "SPEED %s\r\nDENSITY %d\r\n", o->print_speed, o->darkness);
+        fprintf(out, "SPEED %s\r\n", o->print_speed);
+    fprintf(out, "DENSITY %d\r\n", o->darkness);
 
     if (strstr(o->media_method, "Direct"))
         fputs("SET RIBBON OFF\r\n", out);

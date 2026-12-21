@@ -21,6 +21,8 @@ messages to stderr.
 - Each `HalftoneType` choice applies the algorithm it names. The vendor filter shifts them by
   one: `FloydSteinberg` gives ordered 4x4 dithering, `Ordered` gives Burkes, and so on up to
   `StevensonArce`, which gives a Bayer threshold matrix; real Floyd-Steinberg is unreachable.
+- `DENSITY` (the Darkness option) is always sent. The vendor filter drops it together with
+  `SPEED` when PrintSpeed is `Normal`, so Darkness was ignored with that setting.
 
 ## Build and install
 
